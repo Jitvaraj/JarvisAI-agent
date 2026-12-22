@@ -117,13 +117,4 @@ Configured in **Settings** (`Layer 10`):
 
 ---
 
-## Release `v1.0.0-alpha.1` (Foundation Prerelease)
 
-- **Changelog:** [`CHANGELOG.md`](CHANGELOG.md)
-- **CI & Automated Prerelease:** [`.github/workflows/android.yml`](.github/workflows/android.yml) runs `./gradlew :app:testDebugUnitTest` and `./gradlew :app:assembleDebug` on every push/PR, and automatically publishes a GitHub Prerelease with the debug APK attached when a `v*-*` tag is pushed.
-
-### Tag & Publish This Prerelease
-```bash
-git tag -a v1.0.0-alpha.1 -m "JARVIS v1.0.0-alpha.1 — 10-Layer Foundation Prerelease"
-git push origin v1.0.0-alpha.1
-```
