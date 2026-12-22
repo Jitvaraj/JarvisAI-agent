@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 - **10-Layer Modular Architecture** (`Layer 01` Presentation through `Layer 10` Infrastructure) with strict interface boundaries and constructor injection in `JarvisContainer`.
-- **Holographic Agent UI (`Layer 01`)**: Deep-black theme with electric green/lime accents, custom animated blue `HolographicOrb`, streaming chat bubbles, copy/retry actions, attachment picker, microphone placeholder, and adaptive `NavigationBar` / `NavigationRail` layouts.
+- **Holographic Glassmorphic UI (`Layer 01`)**: Deep blue-black obsidian theme (`#030509`) with translucent sapphire glassmorphism, luminous ice-cyan rims, zero-allocation 3D gyroscopic `HolographicOrb`, streaming chat bubbles, copy/retry actions, attachment picker, microphone placeholder, and adaptive `NavigationBar` / `NavigationRail` layouts.
 - **Interaction & Agent Core (`Layer 02` & `Layer 03`)**: Input validation, `/status`, `/tools`, and `/clear` commands, and end-to-end 10-layer pipeline orchestration.
 - **Reserved Protocol Slots (`Layer 04` JGE & `Layer 05` ARL)**: Clean interfaces, `FoundationJgeStub`, `FoundationArlStub`, `TODO` markers, and documentation in `JGE/README.md` and `ARL/README.md`.
 - **Local-First Memory & Independent Knowledge (`Layer 06` & `Layer 09`)**: Room-backed session history, pinned facts, preferences, and independent knowledge document storage & search.

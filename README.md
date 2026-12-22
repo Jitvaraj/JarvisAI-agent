@@ -15,7 +15,7 @@ JARVIS is intentionally architected **not** as a single chatbot screen, but as a
 
 ## Highlights
 
-- **Futuristic Holographic Interface:** Deep obsidian black (`#040608`) canvas with electric green/lime accents, Space Grotesk + Inter + JetBrains Mono typography, and a custom **animated blue holographic orb** that reacts to live agent states (`IDLE`, `VALIDATING`, `JGE BOUNDARY`, `ARL REASONING`, `EXECUTING`, `RESPONDING`, `ERROR`).
+- **Futuristic Glassmorphic Interface:** Deep blue-black obsidian canvas (`#030509`) with translucent sapphire glass panels, luminous ice-cyan rims, Space Grotesk + Inter + JetBrains Mono typography, and a zero-allocation **3D gyroscopic holographic orb** that reacts to live agent states (`IDLE`, `VALIDATING`, `JGE BOUNDARY`, `ARL REASONING`, `EXECUTING`, `RESPONDING`, `ERROR`).
 - **Responsive Multi-Form-Factor UI:** Automatically adapts between a portrait `NavigationBar` on phones and a `NavigationRail` + split workspace on tablets, foldables, and desktops.
 - **No-Key Exploration (Foundation Mode):** Launch and test all 5 screens (`Agent`, `Memory`, `Tools`, `Activity`, `Settings`), slash commands (`/status`, `/tools`, `/clear`), and JGE execution boundaries without configuring an API key.
 - **Extensible Multi-Provider Adapters:** Real SSE streaming and connection testing for **Google Gemini**, **OpenAI**, **Groq**, and **OpenRouter** with user-configurable models and API keys.
@@ -117,7 +117,13 @@ Configured in **Settings** (`Layer 10`):
 
 ---
 
-## Versioning & Releases
+## Release `v1.0.0-alpha.1` (Foundation Prerelease)
 
-See [`CHANGELOG.md`](CHANGELOG.md) for release notes.  
-Recommended tag format for prereleases: `v1.0.0-alpha.1` (handled automatically by `.github/workflows/android.yml` when a `v*` tag is pushed).
+- **Changelog:** [`CHANGELOG.md`](CHANGELOG.md)
+- **CI & Automated Prerelease:** [`.github/workflows/android.yml`](.github/workflows/android.yml) runs `./gradlew :app:testDebugUnitTest` and `./gradlew :app:assembleDebug` on every push/PR, and automatically publishes a GitHub Prerelease with the debug APK attached when a `v*-*` tag is pushed.
+
+### Tag & Publish This Prerelease
+```bash
+git tag -a v1.0.0-alpha.1 -m "JARVIS v1.0.0-alpha.1 — 10-Layer Foundation Prerelease"
+git push origin v1.0.0-alpha.1
+```

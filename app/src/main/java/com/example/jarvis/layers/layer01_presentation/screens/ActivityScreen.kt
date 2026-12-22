@@ -1,6 +1,5 @@
 package com.example.jarvis.layers.layer01_presentation.screens
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,7 +12,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
@@ -27,7 +25,6 @@ import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -42,15 +39,14 @@ import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.jarvis.core.ActivityCategory
 import com.example.jarvis.core.ActivityEvent
-import com.example.ui.theme.ElectricGreen
-import com.example.ui.theme.ElectricGreenDim
-import com.example.ui.theme.ElectricLime
-import com.example.ui.theme.HoloCyan
-import com.example.ui.theme.JarvisDeepBlack
+import com.example.jarvis.layers.layer01_presentation.components.GlassCard
+import com.example.jarvis.layers.layer01_presentation.components.JarvisGlassBackdrop
+import com.example.ui.theme.ElectricBlueDim
+import com.example.ui.theme.GlassPanelFillHigh
+import com.example.ui.theme.IceCyan
+import com.example.ui.theme.IceCyanSoft
 import com.example.ui.theme.JarvisErrorContainer
 import com.example.ui.theme.JarvisErrorRed
-import com.example.ui.theme.JarvisHairlineBorder
-import com.example.ui.theme.JarvisSurfaceElevated
 import com.example.ui.theme.JarvisTextMuted
 import com.example.ui.theme.JarvisTextPrimary
 import com.example.ui.theme.JarvisTextSecondary
@@ -94,101 +90,101 @@ fun ActivityScreen(
         }
     }
 
-    Box(
-        modifier = modifier
-            .fillMaxSize()
-            .background(JarvisDeepBlack),
-        contentAlignment = Alignment.TopCenter
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .widthIn(max = 880.dp)
-                .padding(horizontal = 16.dp, vertical = 12.dp)
+    JarvisGlassBackdrop(modifier = modifier.fillMaxSize()) {
+        Box(
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.TopCenter
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .widthIn(max = 880.dp)
+                    .padding(horizontal = 16.dp, vertical = 12.dp)
             ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = "TELEMETRY • ${stringResource(R.string.activity_screen_title)}",
-                        style = MaterialTheme.typography.headlineSmall,
-                        color = JarvisTextPrimary
-                    )
-                    Text(
-                        text = "Real operations vs simulated foundation checks clearly separated.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = JarvisTextSecondary
-                    )
-                }
-                IconButton(
-                    onClick = onClearLogs,
-                    modifier = Modifier.testTag("clear_activity_button")
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.ClearAll,
-                        contentDescription = "Clear activity log",
-                        tint = JarvisTextSecondary
-                    )
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "TELEMETRY • ${stringResource(R.string.activity_screen_title)}",
+                            style = MaterialTheme.typography.headlineSmall,
+                            color = JarvisTextPrimary
+                        )
+                        Text(
+                            text = "Real operations vs simulated foundation checks clearly separated.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = JarvisTextSecondary
+                        )
+                    }
+                    IconButton(
+                        onClick = onClearLogs,
+                        modifier = Modifier.testTag("clear_activity_button")
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.ClearAll,
+                            contentDescription = "Clear activity log",
+                            tint = JarvisTextSecondary
+                        )
+                    }
                 }
-            }
 
-            Spacer(modifier = Modifier.height(10.dp))
+                Spacer(modifier = Modifier.height(10.dp))
 
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(ActivityFilter.entries) { filter ->
-                    FilterChip(
-                        selected = selectedFilter == filter,
-                        onClick = { selectedFilter = filter },
-                        label = { Text(filter.label, style = MaterialTheme.typography.labelSmall) },
-                        colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = ElectricGreenDim,
-                            selectedLabelColor = ElectricLime
-                        ),
-                        modifier = Modifier.testTag("activity_filter_${filter.name}")
-                    )
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    items(ActivityFilter.entries) { filter ->
+                        FilterChip(
+                            selected = selectedFilter == filter,
+                            onClick = { selectedFilter = filter },
+                            label = { Text(filter.label, style = MaterialTheme.typography.labelSmall) },
+                            colors = FilterChipDefaults.filterChipColors(
+                                selectedContainerColor = ElectricBlueDim,
+                                selectedLabelColor = IceCyanSoft
+                            ),
+                            modifier = Modifier.testTag("activity_filter_${filter.name}")
+                        )
+                    }
                 }
-            }
 
-            Spacer(modifier = Modifier.height(10.dp))
+                Spacer(modifier = Modifier.height(10.dp))
 
-            if (filteredEvents.isEmpty()) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .weight(1f),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Timeline,
-                        contentDescription = null,
-                        tint = HoloCyan.copy(alpha = 0.7f),
-                        modifier = Modifier.size(44.dp)
-                    )
-                    Spacer(modifier = Modifier.height(10.dp))
-                    Text(
-                        text = stringResource(R.string.activity_empty_title),
-                        style = MaterialTheme.typography.titleMedium,
-                        color = JarvisTextPrimary
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(
-                        text = stringResource(R.string.activity_empty_subtitle),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = JarvisTextSecondary
-                    )
-                }
-            } else {
-                LazyColumn(
-                    modifier = Modifier.weight(1f),
-                    contentPadding = PaddingValues(bottom = 16.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    items(filteredEvents, key = { it.id }) { event ->
-                        ActivityEventCard(event = event)
+                if (filteredEvents.isEmpty()) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .weight(1f),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Timeline,
+                            contentDescription = null,
+                            tint = IceCyan.copy(alpha = 0.7f),
+                            modifier = Modifier.size(44.dp)
+                        )
+                        Spacer(modifier = Modifier.height(10.dp))
+                        Text(
+                            text = stringResource(R.string.activity_empty_title),
+                            style = MaterialTheme.typography.titleMedium,
+                            color = JarvisTextPrimary
+                        )
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(
+                            text = stringResource(R.string.activity_empty_subtitle),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = JarvisTextSecondary
+                        )
+                    }
+                } else {
+                    LazyColumn(
+                        modifier = Modifier.weight(1f),
+                        contentPadding = PaddingValues(bottom = 16.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        items(filteredEvents, key = { it.id }) { event ->
+                            ActivityEventCard(event = event)
+                        }
                     }
                 }
             }
@@ -202,15 +198,15 @@ private fun ActivityEventCard(event: ActivityEvent) {
     val timeString = remember(event.timestampMs) { timeFormatter.format(Date(event.timestampMs)) }
 
     val borderColor = when {
-        event.isError -> JarvisErrorRed.copy(alpha = 0.5f)
-        event.isSimulated -> JarvisWarningAmber.copy(alpha = 0.35f)
-        else -> ElectricGreen.copy(alpha = 0.35f)
+        event.isError -> JarvisErrorRed.copy(alpha = 0.55f)
+        event.isSimulated -> JarvisWarningAmber.copy(alpha = 0.42f)
+        else -> IceCyan.copy(alpha = 0.45f)
     }
 
-    Surface(
-        shape = RoundedCornerShape(12.dp),
-        color = JarvisSurfaceElevated,
-        border = BorderStroke(1.dp, borderColor),
+    GlassCard(
+        shape = RoundedCornerShape(14.dp),
+        fillColor = GlassPanelFillHigh,
+        brightRimColor = borderColor,
         modifier = Modifier
             .fillMaxWidth()
             .testTag("activity_event_${event.id}")
@@ -228,7 +224,7 @@ private fun ActivityEventCard(event: ActivityEvent) {
                     Text(
                         text = "L${event.layerNumber.toString().padStart(2, '0')}",
                         style = MaterialTheme.typography.labelSmall,
-                        color = HoloCyan
+                        color = IceCyan
                     )
                     Text(
                         text = when {
@@ -240,14 +236,14 @@ private fun ActivityEventCard(event: ActivityEvent) {
                         color = when {
                             event.isError -> JarvisErrorRed
                             event.isSimulated -> JarvisWarningAmber
-                            else -> ElectricLime
+                            else -> IceCyanSoft
                         },
                         modifier = Modifier
                             .background(
                                 color = when {
                                     event.isError -> JarvisErrorContainer
                                     event.isSimulated -> JarvisWarningContainer
-                                    else -> ElectricGreenDim
+                                    else -> ElectricBlueDim
                                 },
                                 shape = RoundedCornerShape(4.dp)
                             )

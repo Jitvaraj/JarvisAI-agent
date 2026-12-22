@@ -1,5 +1,7 @@
 package com.example.jarvis.layers.layer01_presentation
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
@@ -36,6 +38,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -53,12 +57,12 @@ import com.example.jarvis.layers.layer01_presentation.screens.AgentHomeScreen
 import com.example.jarvis.layers.layer01_presentation.screens.MemoryScreen
 import com.example.jarvis.layers.layer01_presentation.screens.SettingsScreen
 import com.example.jarvis.layers.layer01_presentation.screens.ToolsScreen
-import com.example.ui.theme.ElectricGreen
-import com.example.ui.theme.ElectricGreenDim
-import com.example.ui.theme.ElectricLime
+import com.example.ui.theme.ElectricBlueDim
+import com.example.ui.theme.GlassBorderBright
+import com.example.ui.theme.GlassPanelFillHigh
+import com.example.ui.theme.IceCyan
 import com.example.ui.theme.JarvisDeepBlack
 import com.example.ui.theme.JarvisHairlineBorder
-import com.example.ui.theme.JarvisSurfaceDark
 import com.example.ui.theme.JarvisTextMuted
 import com.example.ui.theme.JarvisTextSecondary
 import kotlinx.coroutines.launch
@@ -138,9 +142,16 @@ fun JarvisAppShell(
             bottomBar = {
                 if (!useNavigationRail) {
                     NavigationBar(
-                        containerColor = JarvisSurfaceDark,
-                        contentColor = ElectricLime,
-                        tonalElevation = 0.dp
+                        containerColor = GlassPanelFillHigh,
+                        contentColor = IceCyan,
+                        tonalElevation = 0.dp,
+                        modifier = Modifier
+                            .background(
+                                Brush.verticalGradient(
+                                    colors = listOf(Color.White.copy(alpha = 0.04f), Color.Transparent)
+                                )
+                            )
+                            .border(0.5.dp, GlassBorderBright.copy(alpha = 0.25f))
                     ) {
                         NAV_DESTINATIONS.forEach { dest ->
                             val selected = currentDestination?.hierarchy?.any { it.route == dest.route } == true
@@ -162,9 +173,9 @@ fun JarvisAppShell(
                                     )
                                 },
                                 colors = NavigationBarItemDefaults.colors(
-                                    selectedIconColor = ElectricLime,
-                                    selectedTextColor = ElectricLime,
-                                    indicatorColor = ElectricGreenDim,
+                                    selectedIconColor = IceCyan,
+                                    selectedTextColor = IceCyan,
+                                    indicatorColor = ElectricBlueDim,
                                     unselectedIconColor = JarvisTextMuted,
                                     unselectedTextColor = JarvisTextSecondary
                                 ),
@@ -182,9 +193,11 @@ fun JarvisAppShell(
             ) {
                 if (useNavigationRail) {
                     NavigationRail(
-                        containerColor = JarvisSurfaceDark,
-                        contentColor = ElectricLime,
-                        modifier = Modifier.fillMaxHeight()
+                        containerColor = GlassPanelFillHigh,
+                        contentColor = IceCyan,
+                        modifier = Modifier
+                            .fillMaxHeight()
+                            .border(0.5.dp, JarvisHairlineBorder)
                     ) {
                         NAV_DESTINATIONS.forEach { dest ->
                             val selected = currentDestination?.hierarchy?.any { it.route == dest.route } == true
@@ -205,9 +218,9 @@ fun JarvisAppShell(
                                     )
                                 },
                                 colors = NavigationRailItemDefaults.colors(
-                                    selectedIconColor = ElectricLime,
-                                    selectedTextColor = ElectricLime,
-                                    indicatorColor = ElectricGreenDim,
+                                    selectedIconColor = IceCyan,
+                                    selectedTextColor = IceCyan,
+                                    indicatorColor = ElectricBlueDim,
                                     unselectedIconColor = JarvisTextMuted,
                                     unselectedTextColor = JarvisTextSecondary
                                 ),

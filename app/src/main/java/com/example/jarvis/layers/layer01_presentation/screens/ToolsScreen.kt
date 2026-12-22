@@ -31,7 +31,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -49,17 +48,19 @@ import com.example.jarvis.core.ExecutionStatus
 import com.example.jarvis.core.McpServerSlot
 import com.example.jarvis.core.ToolDefinition
 import com.example.jarvis.core.ToolRiskTier
-import com.example.ui.theme.ElectricGreen
-import com.example.ui.theme.ElectricGreenDim
-import com.example.ui.theme.ElectricLime
-import com.example.ui.theme.HoloCyan
-import com.example.ui.theme.HoloCyanMuted
-import com.example.ui.theme.JarvisDeepBlack
+import com.example.jarvis.layers.layer01_presentation.components.GlassCard
+import com.example.jarvis.layers.layer01_presentation.components.JarvisGlassBackdrop
+import com.example.ui.theme.ElectricBlueBright
+import com.example.ui.theme.ElectricBlueDim
+import com.example.ui.theme.GlassBorderBright
+import com.example.ui.theme.GlassPanelFill
+import com.example.ui.theme.GlassPanelFillHigh
+import com.example.ui.theme.IceCyan
+import com.example.ui.theme.IceCyanDim
+import com.example.ui.theme.IceCyanSoft
 import com.example.ui.theme.JarvisErrorContainer
 import com.example.ui.theme.JarvisErrorRed
-import com.example.ui.theme.JarvisHairlineBorder
 import com.example.ui.theme.JarvisSurfaceDark
-import com.example.ui.theme.JarvisSurfaceElevated
 import com.example.ui.theme.JarvisTextMuted
 import com.example.ui.theme.JarvisTextPrimary
 import com.example.ui.theme.JarvisTextSecondary
@@ -74,93 +75,94 @@ fun ToolsScreen(
     onTestBoundary: (ToolDefinition) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Box(
-        modifier = modifier
-            .fillMaxSize()
-            .background(JarvisDeepBlack),
-        contentAlignment = Alignment.TopCenter
-    ) {
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .widthIn(max = 880.dp)
-                .padding(horizontal = 16.dp),
-            contentPadding = PaddingValues(vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+    JarvisGlassBackdrop(modifier = modifier.fillMaxSize()) {
+        Box(
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.TopCenter
         ) {
-            item {
-                Column {
-                    Text(
-                        text = "LAYER 07 & 08 • ${stringResource(R.string.tools_screen_title)}",
-                        style = MaterialTheme.typography.headlineSmall,
-                        color = JarvisTextPrimary
-                    )
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Surface(
-                        shape = RoundedCornerShape(12.dp),
-                        color = JarvisWarningContainer,
-                        border = BorderStroke(1.dp, JarvisWarningAmber.copy(alpha = 0.45f))
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(12.dp),
-                            verticalAlignment = Alignment.CenterVertically
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .widthIn(max = 880.dp)
+                    .padding(horizontal = 16.dp),
+                contentPadding = PaddingValues(vertical = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                item {
+                    Column {
+                        Text(
+                            text = "LAYER 07 & 08 • ${stringResource(R.string.tools_screen_title)}",
+                            style = MaterialTheme.typography.headlineSmall,
+                            color = JarvisTextPrimary
+                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+                        GlassCard(
+                            shape = RoundedCornerShape(14.dp),
+                            fillColor = JarvisWarningContainer,
+                            brightRimColor = JarvisWarningAmber.copy(alpha = 0.55f),
+                            subtleRimColor = JarvisWarningAmber.copy(alpha = 0.18f)
                         ) {
-                            Icon(
-                                imageVector = Icons.Default.Shield,
-                                contentDescription = null,
-                                tint = JarvisWarningAmber,
-                                modifier = Modifier.size(20.dp)
-                            )
-                            Spacer(modifier = Modifier.width(10.dp))
-                            Text(
-                                text = stringResource(R.string.tools_foundation_notice),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = JarvisTextPrimary
-                            )
+                            Row(
+                                modifier = Modifier.padding(12.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Shield,
+                                    contentDescription = null,
+                                    tint = JarvisWarningAmber,
+                                    modifier = Modifier.size(20.dp)
+                                )
+                                Spacer(modifier = Modifier.width(10.dp))
+                                Text(
+                                    text = stringResource(R.string.tools_foundation_notice),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = JarvisTextPrimary
+                                )
+                            }
                         }
                     }
                 }
-            }
 
-            item {
-                Text(
-                    text = stringResource(R.string.tools_registry_title).uppercase(),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = ElectricLime
-                )
-            }
+                item {
+                    Text(
+                        text = stringResource(R.string.tools_registry_title).uppercase(),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = IceCyan
+                    )
+                }
 
-            items(tools, key = { it.id }) { tool ->
-                ToolCard(
-                    tool = tool,
-                    onTestBoundary = { onTestBoundary(tool) }
-                )
-            }
+                items(tools, key = { it.id }) { tool ->
+                    ToolCard(
+                        tool = tool,
+                        onTestBoundary = { onTestBoundary(tool) }
+                    )
+                }
 
-            item {
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    text = stringResource(R.string.tools_mcp_slots_title).uppercase(),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = HoloCyan
-                )
-            }
-
-            items(mcpSlots, key = { it.id }) { slot ->
-                McpSlotCard(slot = slot)
-            }
-
-            if (executionLogs.isNotEmpty()) {
                 item {
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "RECENT LAYER 08 EXECUTION LOGS",
+                        text = stringResource(R.string.tools_mcp_slots_title).uppercase(),
                         style = MaterialTheme.typography.labelMedium,
-                        color = ElectricGreen
+                        color = ElectricBlueBright
                     )
                 }
-                items(executionLogs.take(6), key = { it.id }) { record ->
-                    ExecutionLogRow(record = record)
+
+                items(mcpSlots, key = { it.id }) { slot ->
+                    McpSlotCard(slot = slot)
+                }
+
+                if (executionLogs.isNotEmpty()) {
+                    item {
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(
+                            text = "RECENT LAYER 08 EXECUTION LOGS",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = IceCyanSoft
+                        )
+                    }
+                    items(executionLogs.take(6), key = { it.id }) { record ->
+                        ExecutionLogRow(record = record)
+                    }
                 }
             }
         }
@@ -174,13 +176,13 @@ private fun ToolCard(
 ) {
     var expanded by remember { mutableStateOf(false) }
     val isLocalSafe = tool.riskTier == ToolRiskTier.READ_ONLY_LOCAL
-    val tierColor = if (isLocalSafe) ElectricGreen else JarvisErrorRed
-    val tierContainer = if (isLocalSafe) ElectricGreenDim else JarvisErrorContainer
+    val tierColor = if (isLocalSafe) IceCyan else JarvisErrorRed
+    val tierContainer = if (isLocalSafe) ElectricBlueDim else JarvisErrorContainer
 
-    Surface(
-        shape = RoundedCornerShape(14.dp),
-        color = JarvisSurfaceElevated,
-        border = BorderStroke(1.dp, JarvisHairlineBorder),
+    GlassCard(
+        shape = RoundedCornerShape(16.dp),
+        fillColor = GlassPanelFillHigh,
+        brightRimColor = GlassBorderBright.copy(alpha = 0.42f),
         modifier = Modifier
             .fillMaxWidth()
             .testTag("tool_card_${tool.id}")
@@ -198,7 +200,7 @@ private fun ToolCard(
                     Icon(
                         imageVector = Icons.Default.Build,
                         contentDescription = null,
-                        tint = if (isLocalSafe) HoloCyan else JarvisWarningAmber,
+                        tint = if (isLocalSafe) IceCyan else JarvisWarningAmber,
                         modifier = Modifier.size(18.dp)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
@@ -230,9 +232,9 @@ private fun ToolCard(
                 Text(
                     text = tool.source.label.uppercase(),
                     style = MaterialTheme.typography.labelSmall,
-                    color = HoloCyan,
+                    color = ElectricBlueBright,
                     modifier = Modifier
-                        .background(HoloCyanMuted, RoundedCornerShape(4.dp))
+                        .background(IceCyanDim, RoundedCornerShape(4.dp))
                         .padding(horizontal = 6.dp, vertical = 2.dp)
                 )
             }
@@ -249,14 +251,14 @@ private fun ToolCard(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(top = 10.dp)
-                        .background(JarvisSurfaceDark, RoundedCornerShape(8.dp))
+                        .background(JarvisSurfaceDark.copy(alpha = 0.85f), RoundedCornerShape(10.dp))
                         .padding(10.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     Text(
                         text = "Permission: ${tool.requiredPermission}",
                         style = MaterialTheme.typography.labelSmall,
-                        color = ElectricLime
+                        color = IceCyanSoft
                     )
                     Text(
                         text = "Input Schema: ${tool.inputSchemaJson}",
@@ -274,9 +276,9 @@ private fun ToolCard(
             Spacer(modifier = Modifier.height(10.dp))
             OutlinedButton(
                 onClick = onTestBoundary,
-                border = BorderStroke(1.dp, (if (isLocalSafe) ElectricGreen else JarvisWarningAmber).copy(alpha = 0.6f)),
+                border = BorderStroke(1.dp, (if (isLocalSafe) IceCyan else JarvisWarningAmber).copy(alpha = 0.6f)),
                 colors = ButtonDefaults.outlinedButtonColors(
-                    contentColor = if (isLocalSafe) ElectricLime else JarvisWarningAmber
+                    contentColor = if (isLocalSafe) IceCyanSoft else JarvisWarningAmber
                 ),
                 modifier = Modifier.testTag("test_tool_${tool.id}")
             ) {
@@ -294,10 +296,10 @@ private fun ToolCard(
 
 @Composable
 private fun McpSlotCard(slot: McpServerSlot) {
-    Surface(
-        shape = RoundedCornerShape(14.dp),
-        color = JarvisSurfaceDark,
-        border = BorderStroke(1.dp, HoloCyan.copy(alpha = 0.25f)),
+    GlassCard(
+        shape = RoundedCornerShape(16.dp),
+        fillColor = GlassPanelFill,
+        brightRimColor = IceCyan.copy(alpha = 0.35f),
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(modifier = Modifier.padding(14.dp)) {
@@ -305,7 +307,7 @@ private fun McpSlotCard(slot: McpServerSlot) {
                 Icon(
                     imageVector = Icons.Default.Hub,
                     contentDescription = null,
-                    tint = HoloCyan,
+                    tint = IceCyan,
                     modifier = Modifier.size(18.dp)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
@@ -340,13 +342,10 @@ private fun McpSlotCard(slot: McpServerSlot) {
 @Composable
 private fun ExecutionLogRow(record: ExecutionRecord) {
     val isAllowed = record.status == ExecutionStatus.SUCCEEDED
-    Surface(
-        shape = RoundedCornerShape(10.dp),
-        color = JarvisSurfaceDark,
-        border = BorderStroke(
-            1.dp,
-            (if (isAllowed) ElectricGreen else JarvisErrorRed).copy(alpha = 0.4f)
-        ),
+    GlassCard(
+        shape = RoundedCornerShape(12.dp),
+        fillColor = GlassPanelFill,
+        brightRimColor = (if (isAllowed) IceCyan else JarvisErrorRed).copy(alpha = 0.45f),
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(modifier = Modifier.padding(12.dp)) {
@@ -362,7 +361,7 @@ private fun ExecutionLogRow(record: ExecutionRecord) {
                 Text(
                     text = "${record.status.label.uppercase()} • SIMULATED",
                     style = MaterialTheme.typography.labelSmall,
-                    color = if (isAllowed) ElectricLime else JarvisErrorRed
+                    color = if (isAllowed) IceCyan else JarvisErrorRed
                 )
             }
             Spacer(modifier = Modifier.height(4.dp))

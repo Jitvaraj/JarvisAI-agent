@@ -1,6 +1,5 @@
 package com.example.jarvis.layers.layer01_presentation.screens
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -38,7 +37,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
 import androidx.compose.material3.TabRowDefaults.SecondaryIndicator
@@ -61,14 +59,20 @@ import com.example.R
 import com.example.jarvis.core.KnowledgeDocument
 import com.example.jarvis.core.MemoryCategory
 import com.example.jarvis.core.MemoryEntry
-import com.example.ui.theme.ElectricGreen
-import com.example.ui.theme.ElectricGreenDim
-import com.example.ui.theme.ElectricLime
-import com.example.ui.theme.HoloCyan
-import com.example.ui.theme.HoloCyanMuted
+import com.example.jarvis.layers.layer01_presentation.components.GlassCard
+import com.example.jarvis.layers.layer01_presentation.components.JarvisGlassBackdrop
+import com.example.ui.theme.ElectricBlue
+import com.example.ui.theme.ElectricBlueBright
+import com.example.ui.theme.ElectricBlueDim
+import com.example.ui.theme.GlassBorderBright
+import com.example.ui.theme.GlassBorderSubtle
+import com.example.ui.theme.GlassPanelFill
+import com.example.ui.theme.GlassPanelFillHigh
+import com.example.ui.theme.IceCyan
+import com.example.ui.theme.IceCyanDim
+import com.example.ui.theme.IceCyanSoft
 import com.example.ui.theme.JarvisDeepBlack
 import com.example.ui.theme.JarvisHairlineBorder
-import com.example.ui.theme.JarvisSurfaceDark
 import com.example.ui.theme.JarvisSurfaceElevated
 import com.example.ui.theme.JarvisTextMuted
 import com.example.ui.theme.JarvisTextPrimary
@@ -108,162 +112,164 @@ fun MemoryScreen(
         }
     }
 
-    Scaffold(
-        modifier = modifier.fillMaxSize(),
-        containerColor = JarvisDeepBlack,
-        floatingActionButton = {
-            FloatingActionButton(
-                onClick = {
-                    if (selectedTab == 0) showAddMemoryDialog = true
-                    else showAddKnowledgeDialog = true
-                },
-                containerColor = ElectricGreen,
-                contentColor = JarvisDeepBlack,
-                modifier = Modifier.testTag("memory_add_fab")
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Add,
-                    contentDescription = stringResource(
-                        if (selectedTab == 0) R.string.memory_add_fact else R.string.knowledge_add_doc
-                    )
-                )
-            }
-        }
-    ) { innerPadding ->
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding),
-            contentAlignment = Alignment.TopCenter
-        ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .widthIn(max = 860.dp)
-                    .padding(horizontal = 16.dp, vertical = 12.dp)
-            ) {
-                Text(
-                    text = if (selectedTab == 0) "LAYER 06 • MEMORY & CONTEXT" else "LAYER 09 • KNOWLEDGE STORE",
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = JarvisTextPrimary
-                )
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    text = if (selectedTab == 0) {
-                        "Local-first Room memory, pinned context & preferences (${memories.size} entries, ${preferences.size} prefs)."
-                    } else {
-                        "Independent local document retrieval layer (${knowledgeDocs.size} indexed docs). External connectors reserved."
+    JarvisGlassBackdrop(modifier = modifier.fillMaxSize()) {
+        Scaffold(
+            modifier = Modifier.fillMaxSize(),
+            containerColor = Color.Transparent,
+            floatingActionButton = {
+                FloatingActionButton(
+                    onClick = {
+                        if (selectedTab == 0) showAddMemoryDialog = true
+                        else showAddKnowledgeDialog = true
                     },
-                    style = MaterialTheme.typography.bodySmall,
-                    color = JarvisTextSecondary
-                )
-
-                Spacer(modifier = Modifier.height(12.dp))
-
-                TabRow(
-                    selectedTabIndex = selectedTab,
-                    containerColor = JarvisSurfaceDark,
-                    contentColor = ElectricLime,
-                    indicator = { tabPositions ->
-                        SecondaryIndicator(
-                            modifier = Modifier.tabIndicatorOffset(tabPositions[selectedTab]),
-                            color = ElectricGreen
-                        )
-                    }
+                    containerColor = ElectricBlue,
+                    contentColor = JarvisDeepBlack,
+                    modifier = Modifier.testTag("memory_add_fab")
                 ) {
-                    Tab(
-                        selected = selectedTab == 0,
-                        onClick = { selectedTab = 0 },
-                        text = { Text(stringResource(R.string.memory_tab_context)) },
-                        modifier = Modifier.testTag("tab_memory_context")
-                    )
-                    Tab(
-                        selected = selectedTab == 1,
-                        onClick = { selectedTab = 1 },
-                        text = { Text(stringResource(R.string.memory_tab_knowledge)) },
-                        modifier = Modifier.testTag("tab_knowledge_store")
+                    Icon(
+                        imageVector = Icons.Default.Add,
+                        contentDescription = stringResource(
+                            if (selectedTab == 0) R.string.memory_add_fact else R.string.knowledge_add_doc
+                        )
                     )
                 }
-
-                Spacer(modifier = Modifier.height(12.dp))
-
-                OutlinedTextField(
-                    value = searchQuery,
-                    onValueChange = { searchQuery = it },
-                    leadingIcon = {
-                        Icon(
-                            imageVector = Icons.Default.Search,
-                            contentDescription = null,
-                            tint = JarvisTextSecondary
-                        )
-                    },
-                    placeholder = {
-                        Text(
-                            text = stringResource(
-                                if (selectedTab == 0) R.string.memory_search_hint else R.string.knowledge_search_hint
-                            ),
-                            color = JarvisTextMuted
-                        )
-                    },
-                    singleLine = true,
-                    shape = RoundedCornerShape(14.dp),
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = ElectricGreen,
-                        unfocusedBorderColor = JarvisHairlineBorder,
-                        focusedContainerColor = JarvisSurfaceDark,
-                        unfocusedContainerColor = JarvisSurfaceDark,
-                        focusedTextColor = JarvisTextPrimary,
-                        unfocusedTextColor = JarvisTextPrimary
-                    ),
+            }
+        ) { innerPadding ->
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding),
+                contentAlignment = Alignment.TopCenter
+            ) {
+                Column(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("memory_search_input")
-                )
+                        .fillMaxSize()
+                        .widthIn(max = 860.dp)
+                        .padding(horizontal = 16.dp, vertical = 12.dp)
+                ) {
+                    Text(
+                        text = if (selectedTab == 0) "LAYER 06 • MEMORY & CONTEXT" else "LAYER 09 • KNOWLEDGE STORE",
+                        style = MaterialTheme.typography.headlineSmall,
+                        color = JarvisTextPrimary
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = if (selectedTab == 0) {
+                            "Local-first Room memory, pinned context & preferences (${memories.size} entries, ${preferences.size} prefs)."
+                        } else {
+                            "Independent local document retrieval layer (${knowledgeDocs.size} indexed docs). External connectors reserved."
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = JarvisTextSecondary
+                    )
 
-                Spacer(modifier = Modifier.height(12.dp))
+                    Spacer(modifier = Modifier.height(12.dp))
 
-                if (selectedTab == 0) {
-                    if (filteredMemories.isEmpty()) {
-                        EmptyLayerState(
-                            icon = Icons.Default.Memory,
-                            title = stringResource(R.string.memory_empty_title),
-                            subtitle = stringResource(R.string.memory_empty_subtitle),
-                            modifier = Modifier.weight(1f)
+                    TabRow(
+                        selectedTabIndex = selectedTab,
+                        containerColor = GlassPanelFill,
+                        contentColor = IceCyan,
+                        indicator = { tabPositions ->
+                            SecondaryIndicator(
+                                modifier = Modifier.tabIndicatorOffset(tabPositions[selectedTab]),
+                                color = IceCyan
+                            )
+                        }
+                    ) {
+                        Tab(
+                            selected = selectedTab == 0,
+                            onClick = { selectedTab = 0 },
+                            text = { Text(stringResource(R.string.memory_tab_context)) },
+                            modifier = Modifier.testTag("tab_memory_context")
                         )
-                    } else {
-                        LazyColumn(
-                            modifier = Modifier.weight(1f),
-                            contentPadding = PaddingValues(bottom = 84.dp),
-                            verticalArrangement = Arrangement.spacedBy(10.dp)
-                        ) {
-                            items(filteredMemories, key = { it.id }) { entry ->
-                                MemoryEntryCard(
-                                    entry = entry,
-                                    onTogglePin = { onTogglePinMemory(entry.id, !entry.isPinned) },
-                                    onDelete = { onDeleteMemory(entry.id) }
-                                )
+                        Tab(
+                            selected = selectedTab == 1,
+                            onClick = { selectedTab = 1 },
+                            text = { Text(stringResource(R.string.memory_tab_knowledge)) },
+                            modifier = Modifier.testTag("tab_knowledge_store")
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    OutlinedTextField(
+                        value = searchQuery,
+                        onValueChange = { searchQuery = it },
+                        leadingIcon = {
+                            Icon(
+                                imageVector = Icons.Default.Search,
+                                contentDescription = null,
+                                tint = JarvisTextSecondary
+                            )
+                        },
+                        placeholder = {
+                            Text(
+                                text = stringResource(
+                                    if (selectedTab == 0) R.string.memory_search_hint else R.string.knowledge_search_hint
+                                ),
+                                color = JarvisTextMuted
+                            )
+                        },
+                        singleLine = true,
+                        shape = RoundedCornerShape(16.dp),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = IceCyan,
+                            unfocusedBorderColor = JarvisHairlineBorder,
+                            focusedContainerColor = GlassPanelFill,
+                            unfocusedContainerColor = GlassPanelFill,
+                            focusedTextColor = JarvisTextPrimary,
+                            unfocusedTextColor = JarvisTextPrimary
+                        ),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("memory_search_input")
+                    )
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    if (selectedTab == 0) {
+                        if (filteredMemories.isEmpty()) {
+                            EmptyLayerState(
+                                icon = Icons.Default.Memory,
+                                title = stringResource(R.string.memory_empty_title),
+                                subtitle = stringResource(R.string.memory_empty_subtitle),
+                                modifier = Modifier.weight(1f)
+                            )
+                        } else {
+                            LazyColumn(
+                                modifier = Modifier.weight(1f),
+                                contentPadding = PaddingValues(bottom = 84.dp),
+                                verticalArrangement = Arrangement.spacedBy(10.dp)
+                            ) {
+                                items(filteredMemories, key = { it.id }) { entry ->
+                                    MemoryEntryCard(
+                                        entry = entry,
+                                        onTogglePin = { onTogglePinMemory(entry.id, !entry.isPinned) },
+                                        onDelete = { onDeleteMemory(entry.id) }
+                                    )
+                                }
                             }
                         }
-                    }
-                } else {
-                    if (filteredDocs.isEmpty()) {
-                        EmptyLayerState(
-                            icon = Icons.Default.Description,
-                            title = stringResource(R.string.knowledge_empty_title),
-                            subtitle = stringResource(R.string.knowledge_empty_subtitle),
-                            modifier = Modifier.weight(1f)
-                        )
                     } else {
-                        LazyColumn(
-                            modifier = Modifier.weight(1f),
-                            contentPadding = PaddingValues(bottom = 84.dp),
-                            verticalArrangement = Arrangement.spacedBy(10.dp)
-                        ) {
-                            items(filteredDocs, key = { it.id }) { doc ->
-                                KnowledgeDocumentCard(
-                                    document = doc,
-                                    onDelete = { onDeleteKnowledge(doc.id) }
-                                )
+                        if (filteredDocs.isEmpty()) {
+                            EmptyLayerState(
+                                icon = Icons.Default.Description,
+                                title = stringResource(R.string.knowledge_empty_title),
+                                subtitle = stringResource(R.string.knowledge_empty_subtitle),
+                                modifier = Modifier.weight(1f)
+                            )
+                        } else {
+                            LazyColumn(
+                                modifier = Modifier.weight(1f),
+                                contentPadding = PaddingValues(bottom = 84.dp),
+                                verticalArrangement = Arrangement.spacedBy(10.dp)
+                            ) {
+                                items(filteredDocs, key = { it.id }) { doc ->
+                                    KnowledgeDocumentCard(
+                                        document = doc,
+                                        onDelete = { onDeleteKnowledge(doc.id) }
+                                    )
+                                }
                             }
                         }
                     }
@@ -299,13 +305,11 @@ private fun MemoryEntryCard(
     onTogglePin: () -> Unit,
     onDelete: () -> Unit
 ) {
-    Surface(
-        shape = RoundedCornerShape(14.dp),
-        color = JarvisSurfaceElevated,
-        border = BorderStroke(
-            1.dp,
-            if (entry.isPinned) ElectricGreen.copy(alpha = 0.45f) else JarvisHairlineBorder
-        ),
+    GlassCard(
+        shape = RoundedCornerShape(16.dp),
+        fillColor = GlassPanelFillHigh,
+        brightRimColor = if (entry.isPinned) IceCyan.copy(alpha = 0.55f) else GlassBorderBright.copy(alpha = 0.35f),
+        subtleRimColor = GlassBorderSubtle,
         modifier = Modifier
             .fillMaxWidth()
             .testTag("memory_card_${entry.id}")
@@ -319,9 +323,9 @@ private fun MemoryEntryCard(
                     Text(
                         text = entry.category.label.uppercase(),
                         style = MaterialTheme.typography.labelSmall,
-                        color = ElectricLime,
+                        color = IceCyanSoft,
                         modifier = Modifier
-                            .background(ElectricGreenDim, RoundedCornerShape(4.dp))
+                            .background(ElectricBlueDim, RoundedCornerShape(4.dp))
                             .padding(horizontal = 6.dp, vertical = 2.dp)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
@@ -343,7 +347,7 @@ private fun MemoryEntryCard(
                 Icon(
                     imageVector = if (entry.isPinned) Icons.Filled.PushPin else Icons.Outlined.PushPin,
                     contentDescription = if (entry.isPinned) "Unpin memory" else "Pin memory",
-                    tint = if (entry.isPinned) ElectricGreen else JarvisTextMuted,
+                    tint = if (entry.isPinned) IceCyan else JarvisTextMuted,
                     modifier = Modifier.size(20.dp)
                 )
             }
@@ -364,10 +368,10 @@ private fun KnowledgeDocumentCard(
     document: KnowledgeDocument,
     onDelete: () -> Unit
 ) {
-    Surface(
-        shape = RoundedCornerShape(14.dp),
-        color = JarvisSurfaceElevated,
-        border = BorderStroke(1.dp, HoloCyan.copy(alpha = 0.25f)),
+    GlassCard(
+        shape = RoundedCornerShape(16.dp),
+        fillColor = GlassPanelFillHigh,
+        brightRimColor = GlassBorderBright.copy(alpha = 0.42f),
         modifier = Modifier
             .fillMaxWidth()
             .testTag("knowledge_card_${document.id}")
@@ -382,9 +386,9 @@ private fun KnowledgeDocumentCard(
                     Text(
                         text = document.sourceType.label.uppercase(),
                         style = MaterialTheme.typography.labelSmall,
-                        color = HoloCyan,
+                        color = IceCyan,
                         modifier = Modifier
-                            .background(HoloCyanMuted, RoundedCornerShape(4.dp))
+                            .background(IceCyanDim, RoundedCornerShape(4.dp))
                             .padding(horizontal = 6.dp, vertical = 2.dp)
                     )
                     Spacer(modifier = Modifier.height(6.dp))
@@ -414,7 +418,7 @@ private fun KnowledgeDocumentCard(
                 Text(
                     text = document.tags.joinToString("  •  ") { "#$it" },
                     style = MaterialTheme.typography.labelSmall,
-                    color = ElectricLime
+                    color = ElectricBlueBright
                 )
             }
         }
@@ -436,7 +440,7 @@ private fun EmptyLayerState(
         Icon(
             imageVector = icon,
             contentDescription = null,
-            tint = HoloCyan.copy(alpha = 0.7f),
+            tint = IceCyan.copy(alpha = 0.7f),
             modifier = Modifier.size(44.dp)
         )
         Spacer(modifier = Modifier.height(10.dp))
@@ -473,8 +477,8 @@ private fun AddMemoryDialog(
                             onClick = { category = cat },
                             label = { Text(cat.label, style = MaterialTheme.typography.labelSmall) },
                             colors = FilterChipDefaults.filterChipColors(
-                                selectedContainerColor = ElectricGreenDim,
-                                selectedLabelColor = ElectricLime
+                                selectedContainerColor = ElectricBlueDim,
+                                selectedLabelColor = IceCyanSoft
                             )
                         )
                     }
@@ -508,7 +512,7 @@ private fun AddMemoryDialog(
             Button(
                 onClick = { onSave(key, value, category, pinned) },
                 enabled = key.isNotBlank() && value.isNotBlank(),
-                colors = ButtonDefaults.buttonColors(containerColor = ElectricGreen, contentColor = JarvisDeepBlack),
+                colors = ButtonDefaults.buttonColors(containerColor = ElectricBlue, contentColor = JarvisDeepBlack),
                 modifier = Modifier.testTag("dialog_memory_save")
             ) {
                 Text("Save")
@@ -568,7 +572,7 @@ private fun AddKnowledgeDialog(
             Button(
                 onClick = { onSave(title, content, tags) },
                 enabled = title.isNotBlank() && content.isNotBlank(),
-                colors = ButtonDefaults.buttonColors(containerColor = HoloCyan, contentColor = JarvisDeepBlack),
+                colors = ButtonDefaults.buttonColors(containerColor = IceCyan, contentColor = JarvisDeepBlack),
                 modifier = Modifier.testTag("dialog_knowledge_save")
             ) {
                 Text("Index")

@@ -8,18 +8,18 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
 
 private val JarvisColorScheme = darkColorScheme(
-    primary = ElectricGreen,
+    primary = ElectricBlue,
     onPrimary = JarvisDeepBlack,
-    primaryContainer = ElectricGreenDim,
-    onPrimaryContainer = ElectricLime,
-    secondary = ElectricLimeCore,
+    primaryContainer = ElectricBlueDim,
+    onPrimaryContainer = IceCyanSoft,
+    secondary = IceCyan,
     onSecondary = JarvisDeepBlack,
-    secondaryContainer = ElectricLimeDim,
-    onSecondaryContainer = ElectricLime,
-    tertiary = HoloCyan,
+    secondaryContainer = IceCyanDim,
+    onSecondaryContainer = IceCyan,
+    tertiary = ElectricBlueBright,
     onTertiary = JarvisDeepBlack,
-    tertiaryContainer = HoloCyanMuted,
-    onTertiaryContainer = HoloCyan,
+    tertiaryContainer = ElectricBlueDim,
+    onTertiaryContainer = IceCyanSoft,
     background = JarvisDeepBlack,
     onBackground = JarvisTextPrimary,
     surface = JarvisSurfaceDark,
@@ -27,9 +27,9 @@ private val JarvisColorScheme = darkColorScheme(
     surfaceVariant = JarvisSurfaceElevated,
     onSurfaceVariant = JarvisTextSecondary,
     surfaceContainerLowest = JarvisDeepBlack,
-    surfaceContainerLow = JarvisSurfaceDark,
-    surfaceContainer = JarvisSurfaceElevated,
-    surfaceContainerHigh = JarvisSurfaceHigh,
+    surfaceContainerLow = JarvisMidnightBlack,
+    surfaceContainer = JarvisSurfaceDark,
+    surfaceContainerHigh = JarvisSurfaceElevated,
     outline = JarvisHairlineBorder,
     outlineVariant = JarvisHairlineBorder,
     error = JarvisErrorRed,
@@ -39,11 +39,11 @@ private val JarvisColorScheme = darkColorScheme(
 )
 
 val JarvisShapes = Shapes(
-    extraSmall = RoundedCornerShape(6.dp),
-    small = RoundedCornerShape(10.dp),
-    medium = RoundedCornerShape(14.dp),
-    large = RoundedCornerShape(20.dp),
-    extraLarge = RoundedCornerShape(28.dp)
+    extraSmall = RoundedCornerShape(8.dp),
+    small = RoundedCornerShape(12.dp),
+    medium = RoundedCornerShape(18.dp),
+    large = RoundedCornerShape(24.dp),
+    extraLarge = RoundedCornerShape(30.dp)
 )
 
 @Composable

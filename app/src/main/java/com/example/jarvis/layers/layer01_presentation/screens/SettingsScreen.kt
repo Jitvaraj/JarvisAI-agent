@@ -40,7 +40,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -59,17 +58,21 @@ import com.example.jarvis.core.AiProviderId
 import com.example.jarvis.core.LayerDescriptor
 import com.example.jarvis.core.ProviderConnectionState
 import com.example.jarvis.core.ProviderProfileUi
-import com.example.ui.theme.ElectricGreen
-import com.example.ui.theme.ElectricGreenDim
-import com.example.ui.theme.ElectricLime
-import com.example.ui.theme.HoloCyan
-import com.example.ui.theme.HoloCyanMuted
+import com.example.jarvis.layers.layer01_presentation.components.GlassCard
+import com.example.jarvis.layers.layer01_presentation.components.JarvisGlassBackdrop
+import com.example.ui.theme.ElectricBlue
+import com.example.ui.theme.ElectricBlueBright
+import com.example.ui.theme.ElectricBlueDim
+import com.example.ui.theme.GlassBorderBright
+import com.example.ui.theme.GlassPanelFill
+import com.example.ui.theme.GlassPanelFillHigh
+import com.example.ui.theme.IceCyan
+import com.example.ui.theme.IceCyanDim
+import com.example.ui.theme.IceCyanSoft
 import com.example.ui.theme.JarvisDeepBlack
-import com.example.ui.theme.JarvisErrorContainer
 import com.example.ui.theme.JarvisErrorRed
 import com.example.ui.theme.JarvisHairlineBorder
 import com.example.ui.theme.JarvisSurfaceDark
-import com.example.ui.theme.JarvisSurfaceElevated
 import com.example.ui.theme.JarvisTextMuted
 import com.example.ui.theme.JarvisTextPrimary
 import com.example.ui.theme.JarvisTextSecondary
@@ -95,388 +98,388 @@ fun SettingsScreen(
     }
     var revealDraft by remember { mutableStateOf(false) }
 
-    Box(
-        modifier = modifier
-            .fillMaxSize()
-            .background(JarvisDeepBlack),
-        contentAlignment = Alignment.TopCenter
-    ) {
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .widthIn(max = 880.dp)
-                .padding(horizontal = 16.dp),
-            contentPadding = PaddingValues(vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
+    JarvisGlassBackdrop(modifier = modifier.fillMaxSize()) {
+        Box(
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.TopCenter
         ) {
-            item {
-                Text(
-                    text = "SYSTEM • ${stringResource(R.string.settings_screen_title)}",
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = JarvisTextPrimary
-                )
-            }
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .widthIn(max = 880.dp)
+                    .padding(horizontal = 16.dp),
+                contentPadding = PaddingValues(vertical = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp)
+            ) {
+                item {
+                    Text(
+                        text = "SYSTEM • ${stringResource(R.string.settings_screen_title)}",
+                        style = MaterialTheme.typography.headlineSmall,
+                        color = JarvisTextPrimary
+                    )
+                }
 
-            // Honest Keystore vs Backend Proxy Security Transparency Banner
-            item {
-                Surface(
-                    shape = RoundedCornerShape(14.dp),
-                    color = JarvisWarningContainer,
-                    border = BorderStroke(1.dp, JarvisWarningAmber.copy(alpha = 0.45f))
-                ) {
-                    Row(
-                        modifier = Modifier.padding(14.dp),
-                        verticalAlignment = Alignment.Top
+                // Honest Keystore vs Backend Proxy Security Transparency Banner
+                item {
+                    GlassCard(
+                        shape = RoundedCornerShape(16.dp),
+                        fillColor = JarvisWarningContainer,
+                        brightRimColor = JarvisWarningAmber.copy(alpha = 0.55f),
+                        subtleRimColor = JarvisWarningAmber.copy(alpha = 0.18f)
                     ) {
-                        Icon(
-                            imageVector = Icons.Default.Warning,
-                            contentDescription = null,
-                            tint = JarvisWarningAmber,
-                            modifier = Modifier.size(20.dp)
-                        )
-                        Spacer(modifier = Modifier.width(10.dp))
-                        Column {
-                            Text(
-                                text = stringResource(R.string.settings_security_title),
-                                style = MaterialTheme.typography.titleSmall,
-                                color = JarvisWarningAmber
+                        Row(
+                            modifier = Modifier.padding(14.dp),
+                            verticalAlignment = Alignment.Top
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Warning,
+                                contentDescription = null,
+                                tint = JarvisWarningAmber,
+                                modifier = Modifier.size(20.dp)
                             )
-                            Spacer(modifier = Modifier.height(4.dp))
-                            Text(
-                                text = stringResource(R.string.settings_security_body),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = JarvisTextPrimary
+                            Spacer(modifier = Modifier.width(10.dp))
+                            Column {
+                                Text(
+                                    text = stringResource(R.string.settings_security_title),
+                                    style = MaterialTheme.typography.titleSmall,
+                                    color = JarvisWarningAmber
+                                )
+                                Spacer(modifier = Modifier.height(4.dp))
+                                Text(
+                                    text = stringResource(R.string.settings_security_body),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = JarvisTextPrimary
+                                )
+                            }
+                        }
+                    }
+                }
+
+                // Provider Selector Section
+                item {
+                    Text(
+                        text = stringResource(R.string.settings_provider_section).uppercase(),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = IceCyan
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        providerProfiles.forEach { profile ->
+                            FilterChip(
+                                selected = profile.isActive,
+                                onClick = { onSelectProvider(profile.providerId) },
+                                label = {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Text(profile.providerId.displayName)
+                                        if (profile.hasApiKey) {
+                                            Spacer(modifier = Modifier.width(6.dp))
+                                            Icon(
+                                                imageVector = Icons.Default.CheckCircle,
+                                                contentDescription = "Configured",
+                                                tint = IceCyan,
+                                                modifier = Modifier.size(14.dp)
+                                            )
+                                        }
+                                    }
+                                },
+                                colors = FilterChipDefaults.filterChipColors(
+                                    selectedContainerColor = ElectricBlueDim,
+                                    selectedLabelColor = IceCyanSoft
+                                ),
+                                modifier = Modifier.testTag("provider_chip_${profile.providerId.name}")
                             )
                         }
                     }
                 }
-            }
 
-            // Provider Selector Section
-            item {
-                Text(
-                    text = stringResource(R.string.settings_provider_section).uppercase(),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = ElectricLime
-                )
-                Spacer(modifier = Modifier.height(8.dp))
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    providerProfiles.forEach { profile ->
-                        FilterChip(
-                            selected = profile.isActive,
-                            onClick = { onSelectProvider(profile.providerId) },
-                            label = {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text(profile.providerId.displayName)
-                                    if (profile.hasApiKey) {
-                                        Spacer(modifier = Modifier.width(6.dp))
-                                        Icon(
-                                            imageVector = Icons.Default.CheckCircle,
-                                            contentDescription = "Configured",
-                                            tint = ElectricGreen,
-                                            modifier = Modifier.size(14.dp)
-                                        )
-                                    }
-                                }
-                            },
-                            colors = FilterChipDefaults.filterChipColors(
-                                selectedContainerColor = ElectricGreenDim,
-                                selectedLabelColor = ElectricLime
-                            ),
-                            modifier = Modifier.testTag("provider_chip_${profile.providerId.name}")
-                        )
-                    }
-                }
-            }
+                // Active Provider Configuration Glass Card
+                if (activeProfile != null) {
+                    item {
+                        val stateColor = when (activeProfile.connectionState) {
+                            ProviderConnectionState.CONNECTED -> IceCyan
+                            ProviderConnectionState.CONFIGURED_UNTESTED -> ElectricBlueBright
+                            ProviderConnectionState.TESTING -> IceCyanSoft
+                            ProviderConnectionState.AUTH_ERROR,
+                            ProviderConnectionState.NETWORK_ERROR -> JarvisErrorRed
+                            ProviderConnectionState.UNCONFIGURED -> JarvisWarningAmber
+                        }
 
-            // Active Provider Configuration Card
-            if (activeProfile != null) {
-                item {
-                    val stateColor = when (activeProfile.connectionState) {
-                        ProviderConnectionState.CONNECTED -> ElectricGreen
-                        ProviderConnectionState.CONFIGURED_UNTESTED -> HoloCyan
-                        ProviderConnectionState.TESTING -> ElectricLime
-                        ProviderConnectionState.AUTH_ERROR,
-                        ProviderConnectionState.NETWORK_ERROR -> JarvisErrorRed
-                        ProviderConnectionState.UNCONFIGURED -> JarvisWarningAmber
-                    }
-
-                    Surface(
-                        shape = RoundedCornerShape(16.dp),
-                        color = JarvisSurfaceElevated,
-                        border = BorderStroke(1.dp, JarvisHairlineBorder),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Column(
-                            modifier = Modifier.padding(16.dp),
-                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                        GlassCard(
+                            shape = RoundedCornerShape(18.dp),
+                            fillColor = GlassPanelFillHigh,
+                            brightRimColor = GlassBorderBright.copy(alpha = 0.48f),
+                            modifier = Modifier.fillMaxWidth()
                         ) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
+                            Column(
+                                modifier = Modifier.padding(16.dp),
+                                verticalArrangement = Arrangement.spacedBy(12.dp)
                             ) {
-                                Column(modifier = Modifier.weight(1f)) {
-                                    Text(
-                                        text = activeProfile.providerId.displayName,
-                                        style = MaterialTheme.typography.titleMedium,
-                                        color = JarvisTextPrimary
-                                    )
-                                    Text(
-                                        text = activeProfile.providerId.endpointBaseUrl,
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = JarvisTextMuted
-                                    )
-                                }
-                                Text(
-                                    text = activeProfile.connectionState.label.uppercase(),
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = stateColor,
-                                    modifier = Modifier
-                                        .background(JarvisSurfaceDark, RoundedCornerShape(6.dp))
-                                        .padding(horizontal = 8.dp, vertical = 4.dp)
-                                        .testTag("provider_status_badge")
-                                )
-                            }
-
-                            if (!activeProfile.statusMessage.isNullOrBlank()) {
-                                Text(
-                                    text = activeProfile.statusMessage,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = stateColor
-                                )
-                            }
-
-                            // Stored key status & input
-                            if (activeProfile.hasApiKey && activeProfile.maskedKeyPreview != null) {
                                 Row(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .background(ElectricGreenDim, RoundedCornerShape(8.dp))
-                                        .padding(horizontal = 10.dp, vertical = 8.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.SpaceBetween
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    Row(verticalAlignment = Alignment.CenterVertically) {
-                                        Icon(
-                                            imageVector = Icons.Default.Key,
-                                            contentDescription = null,
-                                            tint = ElectricLime,
-                                            modifier = Modifier.size(16.dp)
-                                        )
-                                        Spacer(modifier = Modifier.width(8.dp))
+                                    Column(modifier = Modifier.weight(1f)) {
                                         Text(
-                                            text = "Encrypted Key: ${activeProfile.maskedKeyPreview}",
-                                            style = MaterialTheme.typography.labelMedium,
-                                            color = ElectricLime
+                                            text = activeProfile.providerId.displayName,
+                                            style = MaterialTheme.typography.titleMedium,
+                                            color = JarvisTextPrimary
+                                        )
+                                        Text(
+                                            text = activeProfile.providerId.endpointBaseUrl,
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = JarvisTextMuted
                                         )
                                     }
-                                    IconButton(
-                                        onClick = { onClearApiKey(activeProfile.providerId) },
-                                        modifier = Modifier.testTag("clear_api_key_button")
-                                    ) {
-                                        Icon(
-                                            imageVector = Icons.Default.DeleteOutline,
-                                            contentDescription = stringResource(R.string.settings_clear_key),
-                                            tint = JarvisErrorRed,
-                                            modifier = Modifier.size(18.dp)
-                                        )
-                                    }
-                                }
-                            }
-
-                            OutlinedTextField(
-                                value = apiKeyDraft,
-                                onValueChange = { apiKeyDraft = it },
-                                label = { Text(stringResource(R.string.settings_api_key_label)) },
-                                placeholder = {
                                     Text(
-                                        "${activeProfile.providerId.keyHint} (${stringResource(R.string.settings_api_key_hint)})",
-                                        color = JarvisTextMuted
-                                    )
-                                },
-                                singleLine = true,
-                                visualTransformation = if (revealDraft) {
-                                    VisualTransformation.None
-                                } else {
-                                    PasswordVisualTransformation()
-                                },
-                                trailingIcon = {
-                                    IconButton(onClick = { revealDraft = !revealDraft }) {
-                                        Icon(
-                                            imageVector = if (revealDraft) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                                            contentDescription = if (revealDraft) "Hide API key" else "Show API key",
-                                            tint = JarvisTextSecondary
-                                        )
-                                    }
-                                },
-                                colors = OutlinedTextFieldDefaults.colors(
-                                    focusedBorderColor = ElectricGreen,
-                                    unfocusedBorderColor = JarvisHairlineBorder,
-                                    focusedTextColor = JarvisTextPrimary,
-                                    unfocusedTextColor = JarvisTextPrimary
-                                ),
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .testTag("api_key_input")
-                            )
-
-                            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                                Button(
-                                    onClick = {
-                                        onSaveApiKey(activeProfile.providerId, apiKeyDraft)
-                                        apiKeyDraft = ""
-                                    },
-                                    enabled = apiKeyDraft.isNotBlank(),
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = ElectricGreen,
-                                        contentColor = JarvisDeepBlack
-                                    ),
-                                    modifier = Modifier.testTag("save_api_key_button")
-                                ) {
-                                    Text(stringResource(R.string.settings_save_key))
-                                }
-
-                                OutlinedButton(
-                                    onClick = { onTestConnection(activeProfile.providerId) },
-                                    enabled = activeProfile.hasApiKey &&
-                                        activeProfile.connectionState != ProviderConnectionState.TESTING,
-                                    border = BorderStroke(1.dp, HoloCyan.copy(alpha = 0.6f)),
-                                    colors = ButtonDefaults.outlinedButtonColors(contentColor = HoloCyan),
-                                    modifier = Modifier.testTag("test_connection_button")
-                                ) {
-                                    if (activeProfile.connectionState == ProviderConnectionState.TESTING) {
-                                        CircularProgressIndicator(
-                                            modifier = Modifier.size(16.dp),
-                                            strokeWidth = 2.dp,
-                                            color = HoloCyan
-                                        )
-                                    } else {
-                                        Icon(
-                                            imageVector = Icons.Default.NetworkCheck,
-                                            contentDescription = null,
-                                            modifier = Modifier.size(16.dp)
-                                        )
-                                    }
-                                    Spacer(modifier = Modifier.width(6.dp))
-                                    Text(stringResource(R.string.settings_test_connection))
-                                }
-                            }
-
-                            // Model Selection
-                            Text(
-                                text = stringResource(R.string.settings_model_label).uppercase(),
-                                style = MaterialTheme.typography.labelSmall,
-                                color = JarvisTextSecondary
-                            )
-                            FlowRow(
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                verticalArrangement = Arrangement.spacedBy(6.dp)
-                            ) {
-                                activeProfile.providerId.availableModels.forEach { model ->
-                                    FilterChip(
-                                        selected = activeProfile.selectedModel == model,
-                                        onClick = {
-                                            customModelDraft = ""
-                                            onSelectModel(activeProfile.providerId, model)
-                                        },
-                                        label = { Text(model, style = MaterialTheme.typography.labelSmall) },
-                                        colors = FilterChipDefaults.filterChipColors(
-                                            selectedContainerColor = HoloCyanMuted,
-                                            selectedLabelColor = HoloCyan
-                                        ),
-                                        modifier = Modifier.testTag("model_chip_$model")
+                                        text = activeProfile.connectionState.label.uppercase(),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = stateColor,
+                                        modifier = Modifier
+                                            .background(JarvisSurfaceDark.copy(alpha = 0.85f), RoundedCornerShape(6.dp))
+                                            .padding(horizontal = 8.dp, vertical = 4.dp)
+                                            .testTag("provider_status_badge")
                                     )
                                 }
-                            }
 
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
+                                if (!activeProfile.statusMessage.isNullOrBlank()) {
+                                    Text(
+                                        text = activeProfile.statusMessage,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = stateColor
+                                    )
+                                }
+
+                                if (activeProfile.hasApiKey && activeProfile.maskedKeyPreview != null) {
+                                    Row(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .background(ElectricBlueDim.copy(alpha = 0.75f), RoundedCornerShape(10.dp))
+                                            .padding(horizontal = 10.dp, vertical = 8.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.SpaceBetween
+                                    ) {
+                                        Row(verticalAlignment = Alignment.CenterVertically) {
+                                            Icon(
+                                                imageVector = Icons.Default.Key,
+                                                contentDescription = null,
+                                                tint = IceCyan,
+                                                modifier = Modifier.size(16.dp)
+                                            )
+                                            Spacer(modifier = Modifier.width(8.dp))
+                                            Text(
+                                                text = "Encrypted Key: ${activeProfile.maskedKeyPreview}",
+                                                style = MaterialTheme.typography.labelMedium,
+                                                color = IceCyanSoft
+                                            )
+                                        }
+                                        IconButton(
+                                            onClick = { onClearApiKey(activeProfile.providerId) },
+                                            modifier = Modifier.testTag("clear_api_key_button")
+                                        ) {
+                                            Icon(
+                                                imageVector = Icons.Default.DeleteOutline,
+                                                contentDescription = stringResource(R.string.settings_clear_key),
+                                                tint = JarvisErrorRed,
+                                                modifier = Modifier.size(18.dp)
+                                            )
+                                        }
+                                    }
+                                }
+
                                 OutlinedTextField(
-                                    value = customModelDraft,
-                                    onValueChange = { customModelDraft = it },
+                                    value = apiKeyDraft,
+                                    onValueChange = { apiKeyDraft = it },
+                                    label = { Text(stringResource(R.string.settings_api_key_label)) },
                                     placeholder = {
                                         Text(
-                                            stringResource(R.string.settings_custom_model_hint),
+                                            "${activeProfile.providerId.keyHint} (${stringResource(R.string.settings_api_key_hint)})",
                                             color = JarvisTextMuted
                                         )
                                     },
                                     singleLine = true,
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .testTag("custom_model_input")
-                                )
-                                OutlinedButton(
-                                    onClick = {
-                                        onSelectModel(activeProfile.providerId, customModelDraft)
+                                    visualTransformation = if (revealDraft) {
+                                        VisualTransformation.None
+                                    } else {
+                                        PasswordVisualTransformation()
                                     },
-                                    enabled = customModelDraft.isNotBlank()
+                                    trailingIcon = {
+                                        IconButton(onClick = { revealDraft = !revealDraft }) {
+                                            Icon(
+                                                imageVector = if (revealDraft) Icons.Default.VisibilityOff else Icons.Default.Visibility,
+                                                contentDescription = if (revealDraft) "Hide API key" else "Show API key",
+                                                tint = JarvisTextSecondary
+                                            )
+                                        }
+                                    },
+                                    colors = OutlinedTextFieldDefaults.colors(
+                                        focusedBorderColor = IceCyan,
+                                        unfocusedBorderColor = JarvisHairlineBorder,
+                                        focusedTextColor = JarvisTextPrimary,
+                                        unfocusedTextColor = JarvisTextPrimary
+                                    ),
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .testTag("api_key_input")
+                                )
+
+                                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                                    Button(
+                                        onClick = {
+                                            onSaveApiKey(activeProfile.providerId, apiKeyDraft)
+                                            apiKeyDraft = ""
+                                        },
+                                        enabled = apiKeyDraft.isNotBlank(),
+                                        colors = ButtonDefaults.buttonColors(
+                                            containerColor = ElectricBlue,
+                                            contentColor = JarvisDeepBlack
+                                        ),
+                                        modifier = Modifier.testTag("save_api_key_button")
+                                    ) {
+                                        Text(stringResource(R.string.settings_save_key))
+                                    }
+
+                                    OutlinedButton(
+                                        onClick = { onTestConnection(activeProfile.providerId) },
+                                        enabled = activeProfile.hasApiKey &&
+                                            activeProfile.connectionState != ProviderConnectionState.TESTING,
+                                        border = BorderStroke(1.dp, IceCyan.copy(alpha = 0.6f)),
+                                        colors = ButtonDefaults.outlinedButtonColors(contentColor = IceCyan),
+                                        modifier = Modifier.testTag("test_connection_button")
+                                    ) {
+                                        if (activeProfile.connectionState == ProviderConnectionState.TESTING) {
+                                            CircularProgressIndicator(
+                                                modifier = Modifier.size(16.dp),
+                                                strokeWidth = 2.dp,
+                                                color = IceCyan
+                                            )
+                                        } else {
+                                            Icon(
+                                                imageVector = Icons.Default.NetworkCheck,
+                                                contentDescription = null,
+                                                modifier = Modifier.size(16.dp)
+                                            )
+                                        }
+                                        Spacer(modifier = Modifier.width(6.dp))
+                                        Text(stringResource(R.string.settings_test_connection))
+                                    }
+                                }
+
+                                Text(
+                                    text = stringResource(R.string.settings_model_label).uppercase(),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = JarvisTextSecondary
+                                )
+                                FlowRow(
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    verticalArrangement = Arrangement.spacedBy(6.dp)
                                 ) {
-                                    Text("Use")
+                                    activeProfile.providerId.availableModels.forEach { model ->
+                                        FilterChip(
+                                            selected = activeProfile.selectedModel == model,
+                                            onClick = {
+                                                customModelDraft = ""
+                                                onSelectModel(activeProfile.providerId, model)
+                                            },
+                                            label = { Text(model, style = MaterialTheme.typography.labelSmall) },
+                                            colors = FilterChipDefaults.filterChipColors(
+                                                selectedContainerColor = IceCyanDim,
+                                                selectedLabelColor = IceCyan
+                                            ),
+                                            modifier = Modifier.testTag("model_chip_$model")
+                                        )
+                                    }
+                                }
+
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    OutlinedTextField(
+                                        value = customModelDraft,
+                                        onValueChange = { customModelDraft = it },
+                                        placeholder = {
+                                            Text(
+                                                stringResource(R.string.settings_custom_model_hint),
+                                                color = JarvisTextMuted
+                                            )
+                                        },
+                                        singleLine = true,
+                                        modifier = Modifier
+                                            .weight(1f)
+                                            .testTag("custom_model_input")
+                                    )
+                                    OutlinedButton(
+                                        onClick = {
+                                            onSelectModel(activeProfile.providerId, customModelDraft)
+                                        },
+                                        enabled = customModelDraft.isNotBlank()
+                                    ) {
+                                        Text("Use")
+                                    }
                                 }
                             }
                         }
                     }
                 }
-            }
 
-            // 10-Layer Architecture Inspector
-            item {
-                Spacer(modifier = Modifier.height(4.dp))
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        imageVector = Icons.Default.Layers,
-                        contentDescription = null,
-                        tint = HoloCyan,
-                        modifier = Modifier.size(18.dp)
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(
-                        text = stringResource(R.string.settings_architecture_section).uppercase(),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = HoloCyan
-                    )
-                }
-            }
-
-            items(architectureLayers, key = { it.number }) { layer ->
-                Surface(
-                    shape = RoundedCornerShape(12.dp),
-                    color = JarvisSurfaceDark,
-                    border = BorderStroke(
-                        1.dp,
-                        if (layer.isReservedSlot) JarvisWarningAmber.copy(alpha = 0.45f) else JarvisHairlineBorder
-                    ),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Row(
-                        modifier = Modifier.padding(12.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = "L${layer.number.toString().padStart(2, '0')} • ${layer.name}",
-                                style = MaterialTheme.typography.titleSmall,
-                                color = JarvisTextPrimary
-                            )
-                            Text(
-                                text = layer.role,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = JarvisTextSecondary
-                            )
-                        }
+                // 10-Layer Architecture Inspector
+                item {
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            imageVector = Icons.Default.Layers,
+                            contentDescription = null,
+                            tint = IceCyan,
+                            modifier = Modifier.size(18.dp)
+                        )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = layer.status,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = if (layer.isReservedSlot) JarvisWarningAmber else ElectricLime
+                            text = stringResource(R.string.settings_architecture_section).uppercase(),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = IceCyan
                         )
+                    }
+                }
+
+                items(architectureLayers, key = { it.number }) { layer ->
+                    GlassCard(
+                        shape = RoundedCornerShape(14.dp),
+                        fillColor = GlassPanelFill,
+                        brightRimColor = if (layer.isReservedSlot) {
+                            JarvisWarningAmber.copy(alpha = 0.45f)
+                        } else {
+                            GlassBorderBright.copy(alpha = 0.3f)
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = "L${layer.number.toString().padStart(2, '0')} • ${layer.name}",
+                                    style = MaterialTheme.typography.titleSmall,
+                                    color = JarvisTextPrimary
+                                )
+                                Text(
+                                    text = layer.role,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = JarvisTextSecondary
+                                )
+                            }
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(
+                                text = layer.status,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = if (layer.isReservedSlot) JarvisWarningAmber else IceCyanSoft
+                            )
+                        }
                     }
                 }
             }

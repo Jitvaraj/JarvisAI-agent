@@ -6,7 +6,6 @@ import android.provider.OpenableColumns
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -47,7 +46,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -73,18 +71,24 @@ import com.example.jarvis.core.MessageRole
 import com.example.jarvis.core.MessageStatus
 import com.example.jarvis.core.ProviderProfileUi
 import com.example.jarvis.core.UserAttachment
+import com.example.jarvis.layers.layer01_presentation.components.GlassCard
+import com.example.jarvis.layers.layer01_presentation.components.GlassPill
 import com.example.jarvis.layers.layer01_presentation.components.HolographicOrb
-import com.example.ui.theme.ElectricGreen
-import com.example.ui.theme.ElectricGreenDim
-import com.example.ui.theme.ElectricLime
-import com.example.ui.theme.HoloCyan
-import com.example.ui.theme.HoloCyanMuted
-import com.example.ui.theme.JarvisDeepBlack
+import com.example.jarvis.layers.layer01_presentation.components.JarvisGlassBackdrop
+import com.example.ui.theme.ElectricBlue
+import com.example.ui.theme.ElectricBlueBright
+import com.example.ui.theme.ElectricBlueDim
+import com.example.ui.theme.GlassBorderBright
+import com.example.ui.theme.GlassBorderSubtle
+import com.example.ui.theme.GlassHighlightSheen
+import com.example.ui.theme.GlassPanelFill
+import com.example.ui.theme.GlassPanelFillHigh
+import com.example.ui.theme.GlassUserFill
+import com.example.ui.theme.IceCyan
+import com.example.ui.theme.IceCyanDim
+import com.example.ui.theme.IceCyanSoft
 import com.example.ui.theme.JarvisErrorContainer
 import com.example.ui.theme.JarvisErrorRed
-import com.example.ui.theme.JarvisHairlineBorder
-import com.example.ui.theme.JarvisSurfaceDark
-import com.example.ui.theme.JarvisSurfaceElevated
 import com.example.ui.theme.JarvisTextMuted
 import com.example.ui.theme.JarvisTextPrimary
 import com.example.ui.theme.JarvisTextSecondary
@@ -130,56 +134,105 @@ fun AgentHomeScreen(
     val isBusy = processingState != AgentProcessingState.IDLE &&
         processingState != AgentProcessingState.ERROR
 
-    BoxWithConstraints(
-        modifier = modifier
-            .fillMaxSize()
-            .background(
-                Brush.verticalGradient(
-                    colors = listOf(JarvisDeepBlack, Color(0xFF060B10), JarvisDeepBlack)
-                )
-            )
-    ) {
-        val isWideScreen = maxWidth >= 780.dp
+    JarvisGlassBackdrop(modifier = modifier.fillMaxSize()) {
+        BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+            val isWideScreen = maxWidth >= 780.dp
 
-        if (isWideScreen) {
-            // Adaptive side-by-side Tablet / Desktop layout
-            Row(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(horizontal = 24.dp, vertical = 16.dp),
-                horizontalArrangement = Arrangement.spacedBy(24.dp)
-            ) {
+            if (isWideScreen) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(horizontal = 24.dp, vertical = 16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(24.dp)
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .weight(0.38f)
+                            .fillMaxHeight(),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        JarvisTopHeader(
+                            processingState = processingState,
+                            activeProvider = activeProvider,
+                            hasMessages = messages.isNotEmpty(),
+                            onClearSession = onClearSession
+                        )
+                        HolographicOrb(
+                            processingState = processingState,
+                            contentDescriptionText = stringResource(R.string.orb_content_desc),
+                            orbSize = 244.dp
+                        )
+                        Text(
+                            text = "LAYER 01 PRESENTATION • LAYER 03 AGENT CORE",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = JarvisTextMuted
+                        )
+                    }
+
+                    Column(
+                        modifier = Modifier
+                            .weight(0.62f)
+                            .fillMaxHeight()
+                            .imePadding()
+                    ) {
+                        ConversationArea(
+                            messages = messages,
+                            listState = listState,
+                            onCopy = { text ->
+                                clipboard.setText(AnnotatedString(text))
+                                onCopiedNotice()
+                            },
+                            onRetry = onRetryMessage,
+                            onQuickPrompt = { prompt ->
+                                onInputTextChanged(prompt)
+                                onSendClicked()
+                            },
+                            modifier = Modifier.weight(1f)
+                        )
+                        ComposerDock(
+                            inputText = inputText,
+                            isBusy = isBusy,
+                            pendingAttachments = pendingAttachments,
+                            onInputTextChanged = onInputTextChanged,
+                            onSendClicked = onSendClicked,
+                            onStopClicked = onStopClicked,
+                            onAttachClicked = { documentPicker.launch(arrayOf("*/*")) },
+                            onRemoveAttachment = onAttachmentRemoved,
+                            onMicClicked = onMicClicked
+                        )
+                    }
+                }
+            } else {
                 Column(
                     modifier = Modifier
-                        .weight(0.38f)
-                        .fillMaxHeight(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.SpaceBetween
+                        .fillMaxSize()
+                        .widthIn(max = 640.dp)
+                        .align(Alignment.Center)
+                        .imePadding()
+                        .padding(horizontal = 16.dp)
                 ) {
                     JarvisTopHeader(
                         processingState = processingState,
                         activeProvider = activeProvider,
                         hasMessages = messages.isNotEmpty(),
-                        onClearSession = onClearSession
+                        onClearSession = onClearSession,
+                        modifier = Modifier.padding(top = 8.dp)
                     )
-                    HolographicOrb(
-                        processingState = processingState,
-                        contentDescriptionText = stringResource(R.string.orb_content_desc),
-                        orbSize = 232.dp
-                    )
-                    Text(
-                        text = "LAYER 01 PRESENTATION • LAYER 03 AGENT CORE",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = JarvisTextMuted
-                    )
-                }
 
-                Column(
-                    modifier = Modifier
-                        .weight(0.62f)
-                        .fillMaxHeight()
-                        .imePadding()
-                ) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = if (messages.isEmpty()) 12.dp else 4.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        HolographicOrb(
+                            processingState = processingState,
+                            contentDescriptionText = stringResource(R.string.orb_content_desc),
+                            orbSize = if (messages.isEmpty()) 204.dp else 136.dp
+                        )
+                    }
+
                     ConversationArea(
                         messages = messages,
                         listState = listState,
@@ -194,6 +247,7 @@ fun AgentHomeScreen(
                         },
                         modifier = Modifier.weight(1f)
                     )
+
                     ComposerDock(
                         inputText = inputText,
                         isBusy = isBusy,
@@ -203,69 +257,10 @@ fun AgentHomeScreen(
                         onStopClicked = onStopClicked,
                         onAttachClicked = { documentPicker.launch(arrayOf("*/*")) },
                         onRemoveAttachment = onAttachmentRemoved,
-                        onMicClicked = onMicClicked
+                        onMicClicked = onMicClicked,
+                        modifier = Modifier.padding(bottom = 8.dp)
                     )
                 }
-            }
-        } else {
-            // Portrait-oriented composition for phones & compact windows
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .widthIn(max = 640.dp)
-                    .align(Alignment.Center)
-                    .imePadding()
-                    .padding(horizontal = 16.dp)
-            ) {
-                JarvisTopHeader(
-                    processingState = processingState,
-                    activeProvider = activeProvider,
-                    hasMessages = messages.isNotEmpty(),
-                    onClearSession = onClearSession,
-                    modifier = Modifier.padding(top = 8.dp)
-                )
-
-                // Holographic Core Orb centerpiece
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = if (messages.isEmpty()) 12.dp else 4.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    HolographicOrb(
-                        processingState = processingState,
-                        contentDescriptionText = stringResource(R.string.orb_content_desc),
-                        orbSize = if (messages.isEmpty()) 192.dp else 128.dp
-                    )
-                }
-
-                ConversationArea(
-                    messages = messages,
-                    listState = listState,
-                    onCopy = { text ->
-                        clipboard.setText(AnnotatedString(text))
-                        onCopiedNotice()
-                    },
-                    onRetry = onRetryMessage,
-                    onQuickPrompt = { prompt ->
-                        onInputTextChanged(prompt)
-                        onSendClicked()
-                    },
-                    modifier = Modifier.weight(1f)
-                )
-
-                ComposerDock(
-                    inputText = inputText,
-                    isBusy = isBusy,
-                    pendingAttachments = pendingAttachments,
-                    onInputTextChanged = onInputTextChanged,
-                    onSendClicked = onSendClicked,
-                    onStopClicked = onStopClicked,
-                    onAttachClicked = { documentPicker.launch(arrayOf("*/*")) },
-                    onRemoveAttachment = onAttachmentRemoved,
-                    onMicClicked = onMicClicked,
-                    modifier = Modifier.padding(bottom = 8.dp)
-                )
             }
         }
     }
@@ -281,9 +276,9 @@ private fun JarvisTopHeader(
 ) {
     val isLive = activeProvider?.hasApiKey == true
     val statusColor = when (processingState) {
-        AgentProcessingState.IDLE -> if (isLive) ElectricGreen else HoloCyan
+        AgentProcessingState.IDLE -> if (isLive) IceCyan else ElectricBlueBright
         AgentProcessingState.ERROR -> JarvisErrorRed
-        else -> ElectricLime
+        else -> IceCyan
     }
 
     Row(
@@ -299,10 +294,9 @@ private fun JarvisTopHeader(
                     color = JarvisTextPrimary
                 )
                 Spacer(modifier = Modifier.width(8.dp))
-                Surface(
-                    shape = RoundedCornerShape(50),
-                    color = if (isLive) ElectricGreenDim else HoloCyanMuted,
-                    border = BorderStroke(1.dp, (if (isLive) ElectricGreen else HoloCyan).copy(alpha = 0.45f))
+                GlassPill(
+                    fillColor = if (isLive) ElectricBlueDim.copy(alpha = 0.78f) else IceCyanDim.copy(alpha = 0.75f),
+                    borderColor = (if (isLive) ElectricBlueBright else IceCyan).copy(alpha = 0.45f)
                 ) {
                     Text(
                         text = if (isLive) {
@@ -311,12 +305,12 @@ private fun JarvisTopHeader(
                             stringResource(R.string.foundation_mode_badge)
                         },
                         style = MaterialTheme.typography.labelSmall,
-                        color = if (isLive) ElectricLime else HoloCyan,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                        color = if (isLive) IceCyanSoft else IceCyan,
+                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 3.dp)
                     )
                 }
             }
-            Spacer(modifier = Modifier.height(2.dp))
+            Spacer(modifier = Modifier.height(3.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
                     modifier = Modifier
@@ -388,17 +382,16 @@ private fun ConversationArea(
                     "Explain JGE & ARL slots"
                 )
                 items(quickCommands) { cmd ->
-                    Surface(
+                    GlassPill(
                         onClick = { onQuickPrompt(cmd) },
-                        shape = RoundedCornerShape(50),
-                        color = JarvisSurfaceElevated,
-                        border = BorderStroke(1.dp, JarvisHairlineBorder),
+                        fillColor = GlassPanelFill,
+                        borderColor = GlassBorderBright.copy(alpha = 0.4f),
                         modifier = Modifier.testTag("quick_prompt_${cmd.hashCode()}")
                     ) {
                         Text(
                             text = cmd,
                             style = MaterialTheme.typography.labelMedium,
-                            color = ElectricLime,
+                            color = IceCyanSoft,
                             modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
                         )
                     }
@@ -436,26 +429,29 @@ private fun ChatMessageBubble(
         modifier = Modifier.fillMaxWidth(),
         horizontalAlignment = if (isUser) Alignment.End else Alignment.Start
     ) {
-        Surface(
-            shape = RoundedCornerShape(
-                topStart = 16.dp,
-                topEnd = 16.dp,
-                bottomStart = if (isUser) 16.dp else 4.dp,
-                bottomEnd = if (isUser) 4.dp else 16.dp
-            ),
-            color = when {
+        val bubbleShape = RoundedCornerShape(
+            topStart = 18.dp,
+            topEnd = 18.dp,
+            bottomStart = if (isUser) 18.dp else 4.dp,
+            bottomEnd = if (isUser) 4.dp else 18.dp
+        )
+
+        GlassCard(
+            shape = bubbleShape,
+            fillColor = when {
                 isError -> JarvisErrorContainer
-                isUser -> Color(0xFF0E1B14)
-                else -> JarvisSurfaceDark
+                isUser -> GlassUserFill
+                else -> GlassPanelFill
             },
-            border = BorderStroke(
-                width = 1.dp,
-                color = when {
-                    isError -> JarvisErrorRed.copy(alpha = 0.6f)
-                    isUser -> ElectricLime.copy(alpha = 0.35f)
-                    else -> HoloCyan.copy(alpha = 0.28f)
-                }
-            ),
+            brightRimColor = when {
+                isError -> JarvisErrorRed.copy(alpha = 0.65f)
+                isUser -> ElectricBlueBright.copy(alpha = 0.55f)
+                else -> IceCyan.copy(alpha = 0.42f)
+            },
+            subtleRimColor = when {
+                isError -> JarvisErrorRed.copy(alpha = 0.20f)
+                else -> GlassBorderSubtle
+            },
             modifier = Modifier
                 .widthIn(max = 520.dp)
                 .testTag(if (isUser) "user_message_${message.id}" else "jarvis_message_${message.id}")
@@ -469,7 +465,7 @@ private fun ChatMessageBubble(
                     Text(
                         text = if (isUser) "OPERATOR" else "J.A.R.V.I.S",
                         style = MaterialTheme.typography.labelSmall,
-                        color = if (isUser) ElectricLime else HoloCyan,
+                        color = if (isUser) ElectricBlueBright else IceCyan,
                         fontWeight = FontWeight.Bold
                     )
                     if (!isUser) {
@@ -487,9 +483,9 @@ private fun ChatMessageBubble(
                                 Text(
                                     text = message.providerId.displayName.uppercase(),
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = ElectricGreen,
+                                    color = IceCyanSoft,
                                     modifier = Modifier
-                                        .background(ElectricGreenDim, RoundedCornerShape(4.dp))
+                                        .background(ElectricBlueDim, RoundedCornerShape(4.dp))
                                         .padding(horizontal = 6.dp, vertical = 2.dp)
                                 )
                             }
@@ -515,7 +511,7 @@ private fun ChatMessageBubble(
                     Text(
                         text = "Attached: ${message.attachmentSummary}",
                         style = MaterialTheme.typography.labelSmall,
-                        color = ElectricLime
+                        color = IceCyanSoft
                     )
                 }
 
@@ -549,13 +545,13 @@ private fun ChatMessageBubble(
                         Icon(
                             imageVector = Icons.Default.Refresh,
                             contentDescription = null,
-                            tint = ElectricLime,
+                            tint = IceCyan,
                             modifier = Modifier.size(16.dp)
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
                             text = stringResource(R.string.retry_action),
-                            color = ElectricLime
+                            color = IceCyan
                         )
                     }
                 }
@@ -593,10 +589,9 @@ private fun ComposerDock(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 items(pendingAttachments, key = { it.id }) { att ->
-                    Surface(
-                        shape = RoundedCornerShape(12.dp),
-                        color = JarvisSurfaceElevated,
-                        border = BorderStroke(1.dp, ElectricLime.copy(alpha = 0.4f))
+                    GlassPill(
+                        fillColor = GlassPanelFillHigh,
+                        borderColor = IceCyan.copy(alpha = 0.45f)
                     ) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
@@ -605,7 +600,7 @@ private fun ComposerDock(
                             Text(
                                 text = att.displayName,
                                 style = MaterialTheme.typography.labelSmall,
-                                color = ElectricLime,
+                                color = IceCyanSoft,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                                 modifier = Modifier.widthIn(max = 160.dp)
@@ -624,12 +619,24 @@ private fun ComposerDock(
             }
         }
 
+        val dockShape = RoundedCornerShape(28.dp)
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(26.dp))
-                .background(JarvisSurfaceElevated)
-                .border(1.dp, JarvisHairlineBorder, RoundedCornerShape(26.dp))
+                .clip(dockShape)
+                .background(GlassPanelFillHigh)
+                .background(
+                    Brush.verticalGradient(
+                        colors = listOf(GlassHighlightSheen, Color.Transparent)
+                    )
+                )
+                .border(
+                    width = 1.dp,
+                    brush = Brush.linearGradient(
+                        colors = listOf(GlassBorderBright, GlassBorderSubtle)
+                    ),
+                    shape = dockShape
+                )
                 .padding(horizontal = 4.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -664,7 +671,7 @@ private fun ComposerDock(
                     unfocusedBorderColor = Color.Transparent,
                     focusedContainerColor = Color.Transparent,
                     unfocusedContainerColor = Color.Transparent,
-                    cursorColor = ElectricLime,
+                    cursorColor = IceCyan,
                     focusedTextColor = JarvisTextPrimary,
                     unfocusedTextColor = JarvisTextPrimary
                 ),
@@ -680,7 +687,7 @@ private fun ComposerDock(
                 Icon(
                     imageVector = Icons.Default.Mic,
                     contentDescription = stringResource(R.string.mic_content_desc),
-                    tint = HoloCyan,
+                    tint = IceCyan,
                     modifier = Modifier.size(20.dp)
                 )
             }
@@ -690,7 +697,15 @@ private fun ComposerDock(
                 modifier = Modifier
                     .padding(end = 2.dp)
                     .clip(CircleShape)
-                    .background(if (isBusy) JarvisErrorContainer else ElectricGreenDim)
+                    .background(
+                        if (isBusy) JarvisErrorContainer
+                        else ElectricBlue.copy(alpha = 0.28f)
+                    )
+                    .border(
+                        1.dp,
+                        if (isBusy) JarvisErrorRed.copy(alpha = 0.5f) else IceCyan.copy(alpha = 0.5f),
+                        CircleShape
+                    )
                     .testTag("send_button")
             ) {
                 Icon(
@@ -698,7 +713,7 @@ private fun ComposerDock(
                     contentDescription = stringResource(
                         if (isBusy) R.string.stop_content_desc else R.string.send_content_desc
                     ),
-                    tint = if (isBusy) JarvisErrorRed else ElectricLime,
+                    tint = if (isBusy) JarvisErrorRed else IceCyan,
                     modifier = Modifier.size(20.dp)
                 )
             }
