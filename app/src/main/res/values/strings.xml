@@ -1,0 +1,67 @@
+<resources>
+    <string name="app_name">JARVIS</string>
+    <string name="jarvis_brand_title">J.A.R.V.I.S</string>
+    <string name="jarvis_brand_subtitle">MODULAR AGENT CORE v1.0</string>
+    <string name="foundation_mode_badge">FOUNDATION MODE</string>
+    <string name="live_provider_badge">LIVE PROVIDER</string>
+
+    <!-- Navigation -->
+    <string name="nav_agent">Agent</string>
+    <string name="nav_memory">Memory</string>
+    <string name="nav_tools">Tools</string>
+    <string name="nav_activity">Activity</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Home / Agent Screen -->
+    <string name="orb_content_desc">JARVIS animated holographic core orb</string>
+    <string name="input_placeholder">Command or ask JARVIS…</string>
+    <string name="attach_content_desc">Attach document or image</string>
+    <string name="mic_content_desc">Voice input interface placeholder</string>
+    <string name="send_content_desc">Send message</string>
+    <string name="stop_content_desc">Stop generation</string>
+    <string name="copy_response_desc">Copy response</string>
+    <string name="retry_action">Retry</string>
+    <string name="copied_feedback">Response copied to clipboard</string>
+    <string name="clear_session_desc">Clear session history</string>
+    <string name="voice_placeholder_notice">Voice input interface ready — audio capture module is reserved for future integration.</string>
+
+    <!-- Memory & Knowledge Screen -->
+    <string name="memory_tab_context">Memory &amp; Context</string>
+    <string name="memory_tab_knowledge">Knowledge Store</string>
+    <string name="memory_add_fact">Store Memory Fact</string>
+    <string name="knowledge_add_doc">Add Knowledge Document</string>
+    <string name="memory_search_hint">Search memories or preferences…</string>
+    <string name="knowledge_search_hint">Search knowledge documents…</string>
+    <string name="memory_empty_title">No Stored Memories Yet</string>
+    <string name="memory_empty_subtitle">Pin facts, preferences, or context notes here for Layer 06 retrieval.</string>
+    <string name="knowledge_empty_title">Knowledge Layer Ready</string>
+    <string name="knowledge_empty_subtitle">Store independent reference documents for Layer 09 retrieval.</string>
+
+    <!-- Tools & MCP Screen -->
+    <string name="tools_screen_title">TOOLS &amp; MCP</string>
+    <string name="tools_foundation_notice">Foundation Mode Active: Layer 08 Execution is strictly gated by Layer 04 (JGE). Read-only inspection tools require foundation approval; external execution is blocked.</string>
+    <string name="tools_test_boundary">Test JGE Boundary</string>
+    <string name="tools_mcp_slots_title">MCP Server Integration Slots</string>
+    <string name="tools_registry_title">Registered Tool Capabilities</string>
+
+    <!-- Activity & Observability Screen -->
+    <string name="activity_screen_title">OBSERVABILITY</string>
+    <string name="activity_empty_title">Telemetry Stream Idle</string>
+    <string name="activity_empty_subtitle">Send a message, inspect a tool, or test a provider connection to observe all 10 layers.</string>
+    <string name="activity_badge_real">REAL OP</string>
+    <string name="activity_badge_simulated">SIMULATED / FOUNDATION</string>
+
+    <!-- Settings & Provider Configuration -->
+    <string name="settings_screen_title">CONFIGURATION</string>
+    <string name="settings_provider_section">AI Provider Adapter (Layer 10)</string>
+    <string name="settings_security_title">Device-Local Keystore Storage (No Backend Proxy)</string>
+    <string name="settings_security_body">API keys are encrypted on-device with Android Keystore (AES-256-GCM) in private storage and are never logged or displayed after saving. Because this foundation app has no server-side proxy attached, provider HTTPS requests originate directly from this device. For production deployments, route traffic through a secure backend proxy.</string>
+    <string name="settings_api_key_label">API Key</string>
+    <string name="settings_api_key_hint">Enter provider API key…</string>
+    <string name="settings_save_key">Save Key</string>
+    <string name="settings_clear_key">Clear Key</string>
+    <string name="settings_test_connection">Test Connection</string>
+    <string name="settings_model_label">Active Model</string>
+    <string name="settings_custom_model_hint">Custom model ID (optional)</string>
+    <string name="settings_architecture_section">10-Layer Architecture &amp; Protocol Slots</string>
+</resources>

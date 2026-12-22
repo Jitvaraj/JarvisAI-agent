@@ -1,0 +1,6 @@
+{
+  "name": "JARVIS",
+  "description": "Futuristic 10-layer modular AI agent foundation with holographic core, local-first memory, tool registry, and extensible provider adapters.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
